@@ -122,7 +122,8 @@ Smart-Watering-Tower/
 │   └── Smartwatering.slx                # File mô hình MATLAB/Simulink hoàn chỉnh
 ├── docs/
 │   └── Smart_Watering_Tower_Presentation.pptx  # Slide báo cáo chi tiết đề tài
-├── media/                               # (Sắp cập nhật) Ảnh & video mô hình thực tế
+├── media/
+│   └── demo-watering-tower.mp4          # Video vận hành mô hình thực tế
 └── README.md                            # Tài liệu hướng dẫn song ngữ
 ```
 
@@ -143,7 +144,11 @@ Smart-Watering-Tower/
 
 ## 📸 Hình ảnh & Video thực tế / Hardware Demo
 
-> *Đang cập nhật — Ảnh chụp mô hình phần cứng và video vận hành thực tế sẽ được bổ sung vào thư mục `media/`.*
+- 🎬 **Video vận hành thực tế / Real-World Operation Demo**:
+  - Xem trực tiếp trong repo / View in repo: [`media/demo-watering-tower.mp4`](media/demo-watering-tower.mp4)
+  - Xem trên Google Drive / Watch on Google Drive: [Smart Watering Tower Demo Video](https://drive.google.com/file/d/18RpJSg_YvNXD-SZ53xEYzMK2TgSgPpNA/view?usp=drivesdk)
+
+> *Ảnh chụp mô hình phần cứng có thể tiếp tục bổ sung vào thư mục `media/`.*
 
 ---
 
