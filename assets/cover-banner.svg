@@ -1,0 +1,227 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 540" width="100%" height="100%">
+  <defs>
+    <!-- Background & Glow Gradients -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#061019"/>
+      <stop offset="50%" stop-color="#0B1D2E"/>
+      <stop offset="100%" stop-color="#081622"/>
+    </linearGradient>
+
+    <radialGradient id="tealGlow" cx="68%" cy="48%" r="45%">
+      <stop offset="0%" stop-color="#00E5C3" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#00B8FF" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#061019" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="orangeGlow" cx="25%" cy="35%" r="40%">
+      <stop offset="0%" stop-color="#FF8A00" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#061019" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#7CFCE8"/>
+      <stop offset="100%" stop-color="#00E5C3"/>
+    </linearGradient>
+
+    <linearGradient id="accentBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FF8A00"/>
+      <stop offset="50%" stop-color="#00E5C3"/>
+      <stop offset="100%" stop-color="#00B8FF"/>
+    </linearGradient>
+
+    <linearGradient id="waterArc" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#80FFFF"/>
+      <stop offset="50%" stop-color="#00E5C3"/>
+      <stop offset="100%" stop-color="#0095FF"/>
+    </linearGradient>
+
+    <linearGradient id="laserCone" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF8A00" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#FF3D00" stop-opacity="0.03"/>
+    </linearGradient>
+
+    <linearGradient id="towerBody" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E3A52"/>
+      <stop offset="100%" stop-color="#0F2132"/>
+    </linearGradient>
+
+    <linearGradient id="potGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E07A38"/>
+      <stop offset="100%" stop-color="#9A4518"/>
+    </linearGradient>
+
+    <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3EFF9E"/>
+      <stop offset="100%" stop-color="#00A86B"/>
+    </linearGradient>
+
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="10" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <pattern id="isoGrid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#18344A" stroke-width="0.8" stroke-opacity="0.45"/>
+    </pattern>
+  </defs>
+
+  <!-- Base Background -->
+  <rect width="1280" height="540" fill="url(#bgGrad)" rx="18"/>
+  <rect width="1280" height="540" fill="url(#isoGrid)" rx="18"/>
+  <rect width="1280" height="540" fill="url(#tealGlow)" rx="18"/>
+  <rect width="1280" height="540" fill="url(#orangeGlow)" rx="18"/>
+
+  <!-- Top & Bottom Neon Border Accent -->
+  <rect x="0" y="0" width="1280" height="5" fill="url(#accentBar)" rx="2"/>
+  <rect x="0" y="535" width="1280" height="5" fill="url(#accentBar)" rx="2"/>
+
+  <!-- Decorative Circuit Traces (Background Left & Right) -->
+  <g stroke="#00E5C3" stroke-opacity="0.22" stroke-width="1.6" fill="none">
+    <path d="M 40 90 L 140 90 L 175 125 L 330 125"/>
+    <circle cx="40" cy="90" r="4" fill="#00E5C3" fill-opacity="0.5"/>
+    <circle cx="330" cy="125" r="4" fill="#00E5C3" fill-opacity="0.5"/>
+    <path d="M 40 455 L 180 455 L 215 420 L 460 420"/>
+    <circle cx="40" cy="455" r="4" fill="#FF8A00" fill-opacity="0.6"/>
+    <path d="M 1240 100 L 1120 100 L 1085 135 L 980 135"/>
+    <circle cx="1240" cy="100" r="4" fill="#00B8FF" fill-opacity="0.6"/>
+  </g>
+
+  <!-- RIGHT SIDE: Isometric 3D Smart Watering Tower Scene -->
+  <g transform="translate(690, 55)">
+    <!-- Isometric Platform Base -->
+    <polygon points="260,390 500,285 260,180 20,285" fill="#0E2233" stroke="#00E5C3" stroke-opacity="0.45" stroke-width="2"/>
+    <polygon points="20,285 260,390 260,410 20,305" fill="#081520" stroke="#183B54" stroke-width="1"/>
+    <polygon points="500,285 260,390 260,410 500,305" fill="#0B1B29" stroke="#183B54" stroke-width="1"/>
+
+    <!-- Signal Connection Traces on Platform -->
+    <g stroke-width="2.2" fill="none" filter="url(#glow)">
+      <path d="M 155 265 L 210 290 L 295 250" stroke="#00E5C3" stroke-dasharray="6 4"/>
+      <path d="M 155 275 L 250 320 L 385 265" stroke="#FF8A00" stroke-dasharray="5 4"/>
+    </g>
+
+    <!-- STM32 Nucleo-F411RE Board (Isometric Front-Left) -->
+    <g transform="translate(75, 235)">
+      <polygon points="55,48 120,18 65,-8 0,22" fill="#F2F6FA" stroke="#00B8FF" stroke-width="1.5"/>
+      <polygon points="0,22 65,-8 65,-2 0,28" fill="#B8C7D6"/>
+      <polygon points="0,22 55,48 55,54 0,28" fill="#9BB0C4"/>
+      <!-- MCU Chip -->
+      <polygon points="52,28 74,18 58,10 36,20" fill="#1A2634" stroke="#00E5C3" stroke-width="1"/>
+      <!-- Pin Headers -->
+      <line x1="18" y1="22" x2="54" y2="5" stroke="#222" stroke-width="3"/>
+      <line x1="56" y1="40" x2="98" y2="20" stroke="#222" stroke-width="3"/>
+      <!-- Status LED -->
+      <circle cx="82" cy="14" r="3" fill="#00E5C3" filter="url(#glow)"/>
+      <circle cx="90" cy="18" r="3" fill="#FF8A00" filter="url(#glow)"/>
+      <text x="24" y="68" fill="#7CFCE8" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700">STM32F411RE</text>
+    </g>
+
+    <!-- Watering Tower (2-DOF Pan/Tilt Center-Left) -->
+    <g transform="translate(115, 70)">
+      <!-- Tower Base Cylinder/Box -->
+      <polygon points="45,165 95,142 45,119 -5,142" fill="#1B364C" stroke="#00E5C3" stroke-width="1.5"/>
+      <rect x="20" y="60" width="50" height="90" rx="6" fill="url(#towerBody)" stroke="#2E5B7D" stroke-width="1.5"/>
+      <!-- Pan Servo (Bottom) -->
+      <rect x="14" y="120" width="62" height="24" rx="4" fill="#14293A" stroke="#00E5C3" stroke-width="1.5"/>
+      <circle cx="45" cy="132" r="6" fill="#FF8A00" filter="url(#glow)"/>
+      <!-- Tilt Servo & Bracket (Top) -->
+      <rect x="25" y="34" width="40" height="32" rx="5" fill="#1E3F5A" stroke="#00B8FF" stroke-width="1.5"/>
+      <circle cx="45" cy="50" r="7" fill="#00E5C3" filter="url(#glow)"/>
+      <!-- VL53L0X ToF Sensor -->
+      <rect x="55" y="42" width="16" height="14" rx="2" fill="#2A1F3D" stroke="#FF8A00" stroke-width="1.5"/>
+      <circle cx="66" cy="49" r="3" fill="#FF8A00" filter="url(#glow)"/>
+      <!-- Nozzle Barrel -->
+      <path d="M 55 44 L 98 28 L 103 36 L 60 54 Z" fill="#00E5C3" stroke="#FFFFFF" stroke-width="1"/>
+      <!-- ToF Laser Scan Cone -->
+      <polygon points="69,49 270,130 245,175" fill="url(#laserCone)"/>
+      <line x1="69" y1="49" x2="258" y2="152" stroke="#FF8A00" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.8"/>
+    </g>
+
+    <!-- Water Spray Arc & Glowing Droplets -->
+    <g filter="url(#glow)">
+      <path d="M 218 102 Q 305 55 378 168" fill="none" stroke="url(#waterArc)" stroke-width="4" stroke-linecap="round"/>
+      <path d="M 218 102 Q 285 75 330 185" fill="none" stroke="#80FFFF" stroke-width="2" stroke-dasharray="5 6" opacity="0.85"/>
+      <circle cx="272" cy="83" r="4" fill="#80FFFF"/>
+      <circle cx="315" cy="94" r="3.5" fill="#00E5C3"/>
+      <circle cx="348" cy="122" r="4" fill="#00B8FF"/>
+      <circle cx="366" cy="148" r="3" fill="#80FFFF"/>
+      <circle cx="380" cy="168" r="4.5" fill="#00E5C3"/>
+    </g>
+
+    <!-- Potted Plant 1 (Active Watering Target - Right) -->
+    <g transform="translate(345, 165)">
+      <!-- Pot -->
+      <polygon points="10,45 65,45 55,95 20,95" fill="url(#potGrad)" stroke="#FFB37A" stroke-width="1.2"/>
+      <ellipse cx="37.5" cy="45" rx="28" ry="10" fill="#5A3018" stroke="#FFB37A" stroke-width="1.2"/>
+      <!-- Soil Moisture Probe -->
+      <rect x="46" y="18" width="5" height="28" rx="1" fill="#00E5C3" stroke="#FFFFFF" stroke-width="0.8"/>
+      <circle cx="48.5" cy="18" r="3" fill="#00E5C3" filter="url(#glow)"/>
+      <!-- Plant Leaves -->
+      <path d="M 36 45 Q 35 15 16 2 C 26 2 38 14 38 45 Z" fill="url(#leafGrad)"/>
+      <path d="M 38 45 Q 40 10 60 0 C 55 15 44 26 39 45 Z" fill="url(#leafGrad)"/>
+      <path d="M 37 45 Q 25 22 4 20 C 18 15 30 26 37 45 Z" fill="#2ECC71"/>
+      <!-- Moisture Badge -->
+      <rect x="58" y="4" width="54" height="22" rx="6" fill="#0A1E2D" stroke="#00E5C3" stroke-width="1.2"/>
+      <text x="85" y="19" text-anchor="middle" fill="#7CFCE8" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700">POT 1</text>
+    </g>
+
+    <!-- Potted Plant 2 (Front-Center) -->
+    <g transform="translate(245, 225)">
+      <polygon points="10,40 58,40 49,84 19,84" fill="url(#potGrad)" stroke="#FFB37A" stroke-width="1.2"/>
+      <ellipse cx="34" cy="40" rx="24" ry="8.5" fill="#5A3018" stroke="#FFB37A" stroke-width="1.2"/>
+      <!-- Probe -->
+      <rect x="40" y="16" width="5" height="25" rx="1" fill="#FF8A00" stroke="#FFFFFF" stroke-width="0.8"/>
+      <circle cx="42.5" cy="16" r="3" fill="#FF8A00" filter="url(#glow)"/>
+      <!-- Leaves -->
+      <path d="M 33 40 Q 32 14 14 4 C 24 4 34 14 35 40 Z" fill="url(#leafGrad)"/>
+      <path d="M 35 40 Q 38 12 54 4 C 48 16 40 26 36 40 Z" fill="#2ECC71"/>
+      <rect x="-48" y="8" width="52" height="22" rx="6" fill="#0A1E2D" stroke="#FF8A00" stroke-width="1.2"/>
+      <text x="-22" y="23" text-anchor="middle" fill="#FFB37A" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700">POT 2</text>
+    </g>
+  </g>
+
+  <!-- LEFT SIDE: Hero Typography & Tech Pills -->
+  <g transform="translate(64, 92)">
+    <!-- Top Tag -->
+    <rect x="0" y="0" width="278" height="32" rx="16" fill="#0D283A" stroke="#00E5C3" stroke-opacity="0.7" stroke-width="1.2"/>
+    <circle cx="18" cy="16" r="5" fill="#00E5C3" filter="url(#glow)"/>
+    <text x="32" y="21" fill="#7CFCE8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1.2">EMBEDDED CONTROL • 2-DOF IOT</text>
+
+    <!-- Main Title -->
+    <text x="0" y="96" fill="url(#titleGrad)" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="54" font-weight="900" letter-spacing="1">SMART WATERING</text>
+    <text x="0" y="156" fill="#FFFFFF" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="54" font-weight="900" letter-spacing="1">TOWER</text>
+
+    <!-- Accent Divider -->
+    <rect x="0" y="176" width="180" height="5" rx="2.5" fill="url(#accentBar)"/>
+
+    <!-- Bilingual Subtitle -->
+    <text x="0" y="216" fill="#CBD5E1" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="19" font-weight="500">Hệ thống tưới cây tự động định vị 2 bậc tự do &amp; điều khiển PID</text>
+    <text x="0" y="244" fill="#94A3B8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15.5" font-weight="400">Closed-Loop Automated Plant Irrigation • STM32 Nucleo-F411RE &amp; Simulink</text>
+
+    <!-- Feature Badges Row -->
+    <g transform="translate(0, 278)" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700">
+      <rect x="0" y="0" width="142" height="36" rx="8" fill="#0F2638" stroke="#00E5C3" stroke-width="1.2"/>
+      <text x="71" y="23" text-anchor="middle" fill="#00E5C3">STM32F411RE</text>
+
+      <rect x="154" y="0" width="152" height="36" rx="8" fill="#0F2638" stroke="#FF8A00" stroke-width="1.2"/>
+      <text x="230" y="23" text-anchor="middle" fill="#FF8A00">MATLAB / Simulink</text>
+
+      <rect x="318" y="0" width="140" height="36" rx="8" fill="#0F2638" stroke="#00B8FF" stroke-width="1.2"/>
+      <text x="388" y="23" text-anchor="middle" fill="#7CE0FF">Discrete PID + FSM</text>
+
+      <rect x="470" y="0" width="128" height="36" rx="8" fill="#0F2638" stroke="#3EFF9E" stroke-width="1.2"/>
+      <text x="534" y="23" text-anchor="middle" fill="#6EFFB6">VL53L0X ToF</text>
+    </g>
+  </g>
+</svg>

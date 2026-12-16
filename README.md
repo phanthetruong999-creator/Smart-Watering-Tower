@@ -1,1 +1,152 @@
-# Smart-Watering-Tower
+<div align="center">
+  <img src="assets/cover-banner.svg" alt="Smart Watering Tower Banner" width="100%"/>
+
+  <br/><br/>
+
+  <h1>🌱 Smart Watering Tower — Hệ Thống Tưới Cây Tự Động 2-DOF</h1>
+
+  <p>
+    <strong>Closed-Loop Automated Plant Irrigation System using STM32 Nucleo-F411RE, 2-DOF Pan/Tilt Mechanism, ToF VL53L0X &amp; MATLAB/Simulink</strong>
+    <br/>
+    <em>Hệ thống tưới cây tự động vòng kín ứng dụng STM32 Nucleo-F411RE, cơ cấu xoay 2 bậc tự do (Pan/Tilt), cảm biến khoảng cách ToF VL53L0X &amp; mô hình hóa trên MATLAB/Simulink</em>
+  </p>
+
+  <p>
+    <img src="https://img.shields.io/badge/MCU-STM32%20Nucleo--F411RE-00BFA5?style=for-the-badge&logo=stmicroelectronics&logoColor=white" alt="STM32"/>
+    <img src="https://img.shields.io/badge/Modeling-MATLAB%20%2F%20Simulink-FF8A00?style=for-the-badge&logo=mathworks&logoColor=white" alt="Simulink"/>
+    <img src="https://img.shields.io/badge/Control-Discrete%20PID%20%2B%206--State%20FSM-00B8FF?style=for-the-badge" alt="PID + FSM"/>
+    <img src="https://img.shields.io/badge/Mechanism-2--DOF%20Pan%2FTilt%20Servo-2ECC71?style=for-the-badge" alt="2-DOF"/>
+    <img src="https://img.shields.io/badge/Hardware-KiCad%20Schematic-314CB0?style=for-the-badge&logo=kicad&logoColor=white" alt="KiCad"/>
+  </p>
+</div>
+
+---
+
+## 📖 Tổng quan dự án / Project Overview
+
+**Smart Watering Tower** là hệ thống tưới cây tự động thông minh có khả năng **quét và lập bản đồ vị trí chậu cây** bằng cảm biến khoảng cách laser **ToF VL53L0X**, kết hợp **cơ cấu 2 bậc tự do (2-DOF Pan/Tilt)** để định hướng vòi phun chính xác tới từng chậu cần nước. Thay vì bật/tắt (ON/OFF) thông thường, lưu lượng máy bơm được điều tiết mượt mà thông qua **bộ điều khiển PID rời rạc** và **máy trạng thái hữu hạn (FSM 6 trạng thái)** chạy thời gian thực trên **STM32 Nucleo-F411RE**.
+
+> **Smart Watering Tower** is an intelligent closed-loop irrigation system that autonomously **scans and maps plant pot coordinates** using a **VL53L0X Time-of-Flight (ToF)** sensor and directs a **2-DOF pan/tilt nozzle** toward the target pot. Pump flow is smoothly regulated via a **discrete PID controller** orchestrated by a **6-state Finite State Machine (FSM)** running on an **STM32 Nucleo-F411RE**.
+
+### ✨ Điểm nổi bật / Key Features
+
+- 🎯 **Tưới chọn lọc (Selective Irrigation)**: Tự động quét góc $10^\circ \to 160^\circ$ trong phạm vi $20\text{–}60\text{ cm}$ để phát hiện và lưu tọa độ $(\theta, D)$ của 2 chậu cây.
+- 🔄 **Điều khiển vòng kín PID rời rạc (Discrete PID Control)**: Rời rạc hóa bằng phương pháp Backward Euler ($T_s = 0.5\text{ s}$) giúp điều chỉnh PWM máy bơm theo sai số độ ẩm, hạn chế tưới thừa hoặc thiếu.
+- 🧠 **Quản lý vận hành 6 trạng thái (6-State FSM)**: Chu trình khép kín `CHECK` → `MAP` → `MONITOR` → `WATER` → `HOME` → `RESET`.
+- ⚡ **Mô hình hóa & Triển khai MBED trên Simulink**: Tích hợp trực tiếp khối đọc I2C, ADC 12-bit và xuất xung PWM trên MATLAB/Simulink (`Smartwatering.slx`).
+
+---
+
+## 🏗️ Kiến trúc & Thuật toán điều khiển / Control Architecture
+
+### 1. Chu trình vận hành FSM 6 trạng thái / 6-State FSM Workflow
+
+| Trạng thái / State | Chức năng / Function | Mô tả chi tiết / Description |
+| :--- | :--- | :--- |
+| `01 CHECK` | **Quét kiểm tra / Area Scan** | Servo quét $10^\circ \to 160^\circ$, cảm biến ToF VL53L0X đo khoảng cách $20\text{–}60\text{ cm}$. |
+| `02 MAP` | **Lập bản đồ / Pot Mapping** | Phát hiện 2 chậu cây và lưu tọa độ góc $\theta$ cùng khoảng cách $D$. |
+| `03 MONITOR` | **Giám sát ẩm / Moisture Monitor** | Đọc cảm biến độ ẩm đất `A0`/`A1` mỗi $1\text{ s}$, chọn chậu khô cần tưới. |
+| `04 WATER` | **Tưới theo PID / PID Watering** | Servo xoay đúng tọa độ chậu, bơm R385 chạy PWM theo đầu ra PID rời rạc. |
+| `05 HOME` | **Về vị trí nghỉ / Return Home** | Tắt bơm, đưa servo về vị trí mặc định và phát tín hiệu Buzzer hoàn tất. |
+| `06 RESET` | **Lập bản đồ lại / Remap** | Kích hoạt khi nhấn nút `B1` (`PC13`) để quét lại vị trí chậu mới. |
+
+### 2. Sơ đồ khối trên MATLAB/Simulink / Simulink Model
+
+<details open>
+<summary><strong>📸 Xem chi tiết các khối Simulink (Input • FSM • Output)</strong></summary>
+
+<br/>
+
+| Khối đầu vào (Input & Sensors) | Khối điều khiển trung tâm (6-State FSM) |
+| :---: | :---: |
+| <img src="assets/simulink-input.png" alt="Simulink Input Blocks" width="100%"/> | <img src="assets/simulink-fsm.png" alt="Simulink FSM Controller" width="100%"/> |
+| *Đọc ToF VL53L0X (I2C 0x29), 2 cảm biến ẩm (ADC A0/A1) & nút nhấn PC13* | *Khối `fcn_FSM_Controller` quản lý 6 trạng thái hoạt động* |
+
+<br/>
+
+<div align="center">
+  <img src="assets/simulink-output.png" alt="Simulink Output & PID Blocks" width="85%"/>
+  <br/>
+  <em>Khối PID rời rạc (`PID(z)`), giới hạn bơm (`fcn_Pump_Limiter`), ánh xạ góc Servo (`fcn_Servo_Map`) và xuất PWM/GPIO</em>
+</div>
+
+</details>
+
+---
+
+## 🔌 Phần cứng & Sơ đồ nguyên lý / Hardware & Pinout
+
+### 1. Sơ đồ nguyên lý KiCad / KiCad Schematic
+
+<div align="center">
+  <img src="assets/kicad-schematic.png" alt="Smart Watering Tower KiCad Schematic" width="95%"/>
+  <br/>
+  <em>Sơ đồ kết nối tổng thể trên KiCad (`nucleo.kicad_sch`) — STM32 Nucleo-F411RE, nguồn 12V/5V, MOSFET bơm, 2 Servo, VL53L0X, cảm biến ẩm & Buzzer</em>
+</div>
+
+### 2. Bảng phân phối chân / Pinout & Interface Table
+
+| Thiết bị / Device | Chân STM32 / Pin | Giao tiếp & Cấu hình / Interface & Config | Ghi chú / Notes |
+| :--- | :--- | :--- | :--- |
+| **Servo dưới (Pan)** | `PB4` (`TIM3_CH1` / `D5`) | PWM $50\text{ Hz}$ ($T = 20\text{ ms}$) | Xoay ngang $0^\circ \to 160^\circ$ ($0.9 \to 1.9\text{ ms}$) |
+| **Servo trên (Tilt)** | `PC7` (`TIM3_CH2` / `D9`) | PWM $50\text{ Hz}$ ($T = 20\text{ ms}$) | Điều chỉnh góc phun dọc theo khoảng cách |
+| **Bơm nước R385** | `PB6` (`TIM4_CH1` / `D10`) | PWM $2\text{ kHz}$ | Điều khiển qua module MOSFET `D4184` + diode `1N4007` |
+| **Cảm biến ToF VL53L0X** | `PB8` (SCL) / `PB9` (SDA) | `I2C1` — $100\text{ kHz}$ (Addr `0x29`) | Đo khoảng cách định vị chậu ($20\text{–}60\text{ cm}$) |
+| **Cảm biến ẩm Chậu 1 & 2** | `PA0` / `PA1` | ADC 12-bit | Đọc độ ẩm đất thời gian thực |
+| **Buzzer cảnh báo** | `PA10` (`D2`) | GPIO Output | Báo trạng thái hệ thống / hoàn tất tưới |
+| **Nút nhấn B1 (Reset)** | `PC13` | Digital Input | Kích hoạt trạng thái `RESET` để lập bản đồ lại |
+
+### 3. Phân phối nguồn / Power Distribution
+
+```text
+Adapter 12V (3A / 5A)
+  ├──► Bơm R385 (12V DC qua MOSFET D4184)
+  └──► Mạch hạ áp Buck XL4015 (12V → 5V, tụ lọc 1000µF)
+         └──► Servo MG996R (Pan/Tilt) + STM32 Nucleo-F411RE + Buzzer
+  (*) Mass chung / Common GND bắt buộc nối chung toàn hệ thống.
+```
+
+---
+
+## 📁 Cấu trúc thư mục / Repository Structure
+
+```text
+Smart-Watering-Tower/
+├── assets/
+│   ├── cover-banner.svg                 # Ảnh bìa vector cho README
+│   ├── kicad-schematic.png              # Sơ đồ nguyên lý mạch (KiCad)
+│   ├── simulink-input.png               # Khối đầu vào cảm biến (Simulink)
+│   ├── simulink-fsm.png                 # Khối FSM 6 trạng thái (Simulink)
+│   └── simulink-output.png              # Khối PID & cơ cấu chấp hành (Simulink)
+├── simulink/
+│   └── Smartwatering.slx                # File mô hình MATLAB/Simulink hoàn chỉnh
+├── docs/
+│   └── Smart_Watering_Tower_Presentation.pptx  # Slide báo cáo chi tiết đề tài
+├── media/                               # (Sắp cập nhật) Ảnh & video mô hình thực tế
+└── README.md                            # Tài liệu hướng dẫn song ngữ
+```
+
+---
+
+## 🚀 Hướng dẫn sử dụng / Getting Started
+
+1. **Mở mô hình Simulink / Open Simulink Model**:
+   - Mở MATLAB/Simulink và nạp file [`simulink/Smartwatering.slx`](simulink/Smartwatering.slx).
+   - Cài đặt gói hỗ trợ **Embedded Coder / Simulink Coder** cho **STM32 Nucleo-F411RE** (MBED target) nếu build trực tiếp xuống phần cứng.
+2. **Lắp ráp phần cứng / Hardware Wiring**:
+   - Đấu nối đúng theo sơ đồ [`assets/kicad-schematic.png`](assets/kicad-schematic.png) và bảng phân phối chân ở trên.
+   - Đảm bảo **nối chung GND** giữa nguồn 12V (bơm), mạch hạ áp 5V (servo) và board STM32 Nucleo.
+3. **Xem tài liệu thuyết minh / View Presentation**:
+   - Tham khảo chi tiết cơ sở lý thuyết (PID rời rạc, PWM, FSM, phân tích 2-DOF) trong [`docs/Smart_Watering_Tower_Presentation.pptx`](docs/Smart_Watering_Tower_Presentation.pptx).
+
+---
+
+## 📸 Hình ảnh & Video thực tế / Hardware Demo
+
+> *Đang cập nhật — Ảnh chụp mô hình phần cứng và video vận hành thực tế sẽ được bổ sung vào thư mục `media/`.*
+
+---
+
+<div align="center">
+  <sub>Developed by <a href="https://github.com/phanthetruong999-creator">phanthetruong999-creator</a> • Smart Watering Tower</sub>
+</div>
