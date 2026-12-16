@@ -1,0 +1,29 @@
+# MATLAB / Simulink build & cache artifacts
+slprj/
+*.slxc
+*.autosave
+*.mex*
+*_ert_rtw/
+*_grt_rtw/
+
+# STM32 / C / CMake build outputs
+build/
+Debug/
+Release/
+*.o
+*.elf
+*.bin
+*.hex
+*.map
+
+# KiCad temp & lock files
+*.lck
+*-backups/
+fp-info-cache
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
